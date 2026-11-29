@@ -6,6 +6,24 @@
   <title>Prediction Game - Host Setup</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      margin: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    #hostSetupSlide,
+    #dashboard {
+      min-height: 100dvh;
+      overflow-y: auto;
+      padding-bottom: 20px;
+    }
+
     /* SLEEK APP-STYLED BACK BUTTON */
     .btn-app-back {
       width: 100%;
@@ -53,6 +71,46 @@
       background: rgba(0, 210, 255, 0.15);
       border-color: #00d2ff;
     }
+
+    .stake-popup-content {
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    @media (max-height: 540px) {
+      .details-content {
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .details-content h2 {
+        margin-top: 0;
+        margin-bottom: 8px;
+        font-size: 1.2rem;
+      }
+
+      .standby-notice {
+        margin: 8px 0;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+      }
+
+      #preCountdown,
+      #postQuestionCountdown {
+        font-size: 2.5rem !important;
+        margin-top: 10px !important;
+      }
+
+      #stakePotDisplay {
+        font-size: 1.15rem !important;
+        margin-top: 10px !important;
+      }
+
+      .keypad-btn {
+        padding: 10px 0;
+        font-size: 1rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -79,10 +137,10 @@
       ⚡ <strong>Keep Screen Awake:</strong> Please keep your device active during play. Locking your screen or entering sleep mode will disconnect you from the live game.
     </div>
 
-    <button id="host-start-btn">Start Game</button>
+    <button type="button" id="host-start-btn">Start Game</button>
 
     <!-- 🏠 Back to Wix Site Button -->
-    <button onclick="window.location.href='https://thesportvolt.wixsite.com/sport-volt'" class="btn-app-back">
+    <button type="button" onclick="window.location.href='https://thesportvolt.wixsite.com/sport-volt'" class="btn-app-back">
       ← Back to Sport Volt
     </button>
   </div>
@@ -119,8 +177,8 @@
         <div class="question-text" id="q-text">Loading question...</div>
       </div>
       <div class="choices">
-        <button class="btn btn-yes" id="btn-yes">YES</button>
-        <button class="btn btn-no" id="btn-no">NO</button>
+        <button type="button" class="btn btn-yes" id="btn-yes">YES</button>
+        <button type="button" class="btn btn-no" id="btn-no">NO</button>
       </div>
 
       <!-- 🔑 LIVE PREDICTION POPULARITY PERCENTAGE BAR (Reveals when stake window closes) -->
@@ -142,7 +200,7 @@
           Timer: --
         </span>
         <div class="cashout-action">
-          <button class="cashout-btn" id="cashout-btn">Cash Out: --</button>
+          <button type="button" class="cashout-btn" id="cashout-btn">Cash Out: --</button>
           <div class="cashout-timer" id="timer">Cash out: --s</div>
         </div>
       </div>
@@ -156,14 +214,14 @@
 
   <!-- Footer Buttons -->
   <div class="bottom-buttons">
-    <button class="nav-btn" onclick="openHistory()">History</button>
-    <button class="nav-btn" onclick="openLeaderboard()">Leaderboard</button>
+    <button type="button" class="nav-btn" onclick="openHistory()">History</button>
+    <button type="button" class="nav-btn" onclick="openLeaderboard()">Leaderboard</button>
   </div>
 
   <!-- Panels -->
   <div id="historyPanel" class="history-panel">
     <div class="history-content">
-      <button class="close-btn" onclick="closeHistory()">Close</button>
+      <button type="button" class="close-btn" onclick="closeHistory()">Close</button>
       <div class="history-header">History</div>
       <div class="history-list"></div>
     </div>
@@ -171,7 +229,7 @@
 
   <div id="leaderboardPanel" class="history-panel">
     <div class="leaderboard-content">
-      <button class="close-btn" onclick="closeLeaderboard()">Close</button>
+      <button type="button" class="close-btn" onclick="closeLeaderboard()">Close</button>
       <div class="leaderboard-title">Leaderboard</div>
       <div id="leaderboard-list" class="leaderboard-list"></div>
     </div>
@@ -183,7 +241,7 @@
   <div id="stakePopup" class="stake-popup" style="display: none; align-items: center; justify-content: center; background: rgba(5, 11, 20, 0.85); backdrop-filter: blur(4px);">
     <div class="stake-popup-content" style="background: #0d1726; border: 1px solid #1e293b; border-radius: 16px; padding: 20px; width: 100%; max-width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.7); text-align: center;">
       <h3 style="color: #ffffff; margin-top: 0; margin-bottom: 12px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.5px;">Place Stake</h3>
-      
+
       <!-- Display screen for entered stake -->
       <div id="stakeDisplay" style="background: #050b14; border: 2px solid #00d2ff; border-radius: 10px; color: #00d2ff; font-size: 1.8rem; font-weight: 800; padding: 10px; margin-bottom: 16px; letter-spacing: 1px; text-shadow: 0 0 10px rgba(0,210,255,0.3);">
         0
@@ -209,8 +267,8 @@
       </div>
 
       <div class="stake-popup-actions" style="display: flex; gap: 8px;">
-        <button id="stake-save-btn" style="flex: 1; background: #00d2ff; color: #000; font-weight: bold; padding: 11px; border-radius: 30px; border: none; cursor: pointer; text-transform: uppercase;">Place Stake</button>
-        <button id="stake-cancel-btn" style="flex: 1; background: transparent; color: #94a3b8; font-weight: bold; padding: 11px; border-radius: 30px; border: 1px solid #1e293b; cursor: pointer; text-transform: uppercase;">Cancel</button>
+        <button type="button" id="stake-save-btn" style="flex: 1; background: #00d2ff; color: #000; font-weight: bold; padding: 11px; border-radius: 30px; border: none; cursor: pointer; text-transform: uppercase;">Place Stake</button>
+        <button type="button" id="stake-cancel-btn" style="flex: 1; background: transparent; color: #94a3b8; font-weight: bold; padding: 11px; border-radius: 30px; border: 1px solid #1e293b; cursor: pointer; text-transform: uppercase;">Cancel</button>
       </div>
     </div>
   </div>
@@ -220,8 +278,8 @@
       <div class="history-header">Confirm Outcome</div>
       <div class="question-text" id="host-outcome-question">Loading question...</div>
       <div class="choices">
-        <button class="btn btn-yes" id="host-yes-btn">YES — It Happened</button>
-        <button class="btn btn-no" id="host-no-btn">NO — It Didn’t</button>
+        <button type="button" class="btn btn-yes" id="host-yes-btn">YES — It Happened</button>
+        <button type="button" class="btn btn-no" id="host-no-btn">NO — It Didn’t</button>
       </div>
     </div>
   </div>
@@ -240,10 +298,10 @@
       </p>
 
       <div class="stake-popup-actions" style="display: flex; gap: 10px; justify-content: center;">
-        <button onclick="document.getElementById('gameOverModal').style.display='none'; openLeaderboard();" style="background-color: #00d2ff; color: #000; padding: 10px 18px; font-weight: bold; border-radius: 8px; border: none; cursor: pointer; text-transform: uppercase;">
+        <button type="button" onclick="document.getElementById('gameOverModal').style.display='none'; openLeaderboard();" style="background-color: #00d2ff; color: #000; padding: 10px 18px; font-weight: bold; border-radius: 8px; border: none; cursor: pointer; text-transform: uppercase;">
           View Leaderboard
         </button>
-        <button id="logout-btn" style="background-color: #ef4444; color: white; padding: 10px 18px; font-weight: bold; border-radius: 8px; border: none; cursor: pointer; text-transform: uppercase;">
+        <button type="button" id="logout-btn" style="background-color: #ef4444; color: white; padding: 10px 18px; font-weight: bold; border-radius: 8px; border: none; cursor: pointer; text-transform: uppercase;">
           Exit
         </button>
       </div>
@@ -255,10 +313,10 @@
 <!-- ============================
      CUSTOM APP ALERT MODAL
      ============================ -->
-<div id="custom-alert-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(5, 11, 20, 0.85); z-index: 9999; justify-content: center; align-items: center; padding: 16px; box-sizing: border-box; backdrop-filter: blur(4px);">
-  <div style="background: #0d1726; border: 1px solid #00d2ff; border-radius: 16px; padding: 20px; width: 100%; max-width: 320px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
+<div id="custom-alert-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh; background: rgba(5, 11, 20, 0.85); z-index: 9999; justify-content: center; align-items: center; padding: 16px; box-sizing: border-box; backdrop-filter: blur(4px);">
+  <div style="background: #0d1726; border: 1px solid #00d2ff; border-radius: 16px; padding: 20px; width: 100%; max-width: 320px; max-height: 90dvh; overflow-y: auto; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
     <p id="custom-alert-message" style="color: #ffffff; font-size: 0.95rem; margin: 0 0 20px 0; font-weight: 600; line-height: 1.4;"></p>
-    <button id="custom-alert-ok" style="width: 100%; padding: 11px; border-radius: 30px; border: none; background: #00d2ff; color: #000; font-size: 0.9rem; font-weight: bold; cursor: pointer; text-transform: uppercase; box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);">OK</button>
+    <button type="button" id="custom-alert-ok" style="width: 100%; padding: 11px; border-radius: 30px; border: none; background: #00d2ff; color: #000; font-size: 0.9rem; font-weight: bold; cursor: pointer; text-transform: uppercase; box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);">OK</button>
   </div>
 </div>
 
