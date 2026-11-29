@@ -17,6 +17,10 @@
       --radius-pill: 9999px;
     }
 
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: "Segoe UI", sans-serif;
       background-color: var(--bg-primary);
@@ -25,46 +29,47 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
+      min-height: 100dvh;
       margin: 0;
-      overflow: hidden;
+      padding: 16px;
+      overflow-y: auto;
     }
 
     .credit-box {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 16px 32px;
-      margin-bottom: 30px;
+      padding: 14px 28px;
+      margin-bottom: 20px;
       text-align: center;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
     }
     .credit-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .credit-amount {
-      font-size: 2rem;
+      font-size: 1.85rem;
       font-weight: bold;
       color: var(--accent-blue);
       text-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
     }
 
     h1 {
-      margin-bottom: 30px;
-      font-size: 2rem;
+      margin: 0 0 18px 0;
+      font-size: 1.85rem;
       letter-spacing: 1px;
       font-weight: 700;
       text-transform: uppercase;
     }
 
     .menu-btn {
-      margin: 10px;
-      padding: 14px 40px;
-      font-size: 1.1rem;
+      margin: 7px 0;
+      padding: 12px 32px;
+      font-size: 1.05rem;
       font-weight: bold;
       color: var(--text-main);
       background: transparent;
@@ -72,8 +77,9 @@
       border-radius: 30px;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.3s ease;
-      width: 200px;
+      transition: all 0.25s ease;
+      width: 220px;
+      max-width: 100%;
       text-align: center;
       box-shadow: 0 0 10px rgba(0, 210, 255, 0.15);
       text-transform: uppercase;
@@ -87,18 +93,19 @@
 
     /* SLEEK APP-STYLED BACK BUTTON */
     .btn-app-back {
-      width: 260px;
-      padding: 12px;
+      width: 240px;
+      max-width: 100%;
+      padding: 11px 16px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-color);
       background: var(--bg-card);
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       cursor: pointer;
-      margin-top: 24px;
+      margin-top: 16px;
       text-decoration: none;
       transition: all 0.25s ease;
       display: flex;
@@ -113,6 +120,39 @@
       color: var(--text-main);
       box-shadow: 0 0 14px rgba(0, 210, 255, 0.25);
       transform: translateY(-1px);
+    }
+
+    /* Compact adjustments for short split-screen heights */
+    @media (max-height: 520px) {
+      body {
+        justify-content: flex-start;
+        padding: 10px 14px;
+      }
+
+      .credit-box {
+        padding: 8px 18px;
+        margin-bottom: 10px;
+      }
+
+      .credit-amount {
+        font-size: 1.4rem;
+      }
+
+      h1 {
+        font-size: 1.35rem;
+        margin-bottom: 10px;
+      }
+
+      .menu-btn {
+        padding: 9px 24px;
+        font-size: 0.95rem;
+        margin: 5px 0;
+      }
+
+      .btn-app-back {
+        margin-top: 10px;
+        padding: 8px 14px;
+      }
     }
   </style>
 
@@ -147,12 +187,12 @@
   <script>
     let storedCredit = Number(localStorage.getItem("user_credit"));
     if (isNaN(storedCredit) || storedCredit <= 0) {
-      storedCredit = 20.00; 
+      storedCredit = 20.00;
     }
 
     let userCredit = storedCredit;
     localStorage.setItem("user_credit", userCredit.toFixed(2));
-    
+
     const creditEl = document.getElementById("user-credit");
     if (creditEl) {
       creditEl.textContent = userCredit.toFixed(2) + "⚡";
