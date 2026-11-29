@@ -10,7 +10,7 @@
   --text-muted: #94a3b8;       /* Muted slate grey for labels */
   --accent-blue: #00d2ff;      /* Electric cyan glow accent */
   --border-color: #1e293b;     /* Dark subtle container borders */
-  
+
   --yes-green: #22c55e;        /* Clean vibrant green */
   --yes-green-dark: #052e16;   /* Deep green text contrast */
   --no-red: #ef4444;           /* Vibrant neon red */
@@ -18,18 +18,19 @@
 }
 
 /* ============================
-   FIXED VIEWPORT & REMOVE SCROLLER
+   RESPONSIVE VIEWPORT & SCROLLING
    ============================ */
 html, body {
   font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
   width: 100%;
-  height: 100vh;
+  min-height: 100dvh;
   margin: 0;
-  padding: 10px 16px; /* Tighter padding to shift everything up */
-  overflow: hidden; /* 🔑 Locks page scrollers */
+  padding: 10px 16px 84px 16px; /* Bottom clearance for fixed footer bar */
+  overflow-x: hidden;
+  overflow-y: auto; /* Allows smooth scrolling in split-screen & short viewports */
   box-sizing: border-box;
   /* Deep midnight navy gradient overlay over a clean, text-free floodlit rugby stadium pitch */
-  background: linear-gradient(rgba(5, 11, 20, 0.82), rgba(3, 7, 13, 0.90)), 
+  background: linear-gradient(rgba(5, 11, 20, 0.82), rgba(3, 7, 13, 0.90)),
               url('https://media.istockphoto.com/id/1056806530/photo/huge-rugby-stadium-with-fans-and-green-grass.jpg?s=612x612&w=0&k=20&c=weS2eBKdelupv7jEqhlMXNA4JWsDIfCT-pOFlRj6ouY=');
   background-size: cover;
   background-position: center;
@@ -41,8 +42,9 @@ html, body {
 
 .dashboard {
   max-width: 1000px;
+  width: 100%;
   margin: 0 auto;
-  height: calc(100vh - 20px);
+  min-height: calc(100dvh - 94px);
   display: flex;
   flex-direction: column;
   justify-content: flex-start; /* Aligns content smoothly from the top down */
@@ -336,7 +338,7 @@ html, body {
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--text-main);
-  font-variant-numeric: tabular-nums; /* Prevents text jitter as numbers tick */
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.5px;
   box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
   text-transform: uppercase;
@@ -387,7 +389,7 @@ body:not(.stake-active) #potAmount {
   display: flex;
   justify-content: center;
   gap: 16px;
-  padding: 16px;
+  padding: 12px 16px;
   background: rgba(5, 11, 20, 0.95);
   backdrop-filter: blur(8px);
   border-top: 1px solid var(--border-color);
@@ -397,12 +399,12 @@ body:not(.stake-active) #potAmount {
 .nav-btn {
   flex: 1;
   max-width: 200px;
-  padding: 14px 20px;
+  padding: 12px 18px;
   background: var(--bg-card);
   color: var(--text-main);
   border: 1px solid var(--border-color);
   border-radius: 30px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.3s ease;
   font-weight: 700;
@@ -429,6 +431,7 @@ body:not(.stake-active) #potAmount {
   justify-content: center;
   align-items: center;
   padding: 16px;
+  overflow-y: auto;
 }
 
 .details-content {
@@ -437,6 +440,8 @@ body:not(.stake-active) #potAmount {
   padding: 24px;
   width: 100%;
   max-width: 420px;
+  max-height: 92dvh;
+  overflow-y: auto;
   border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
@@ -500,7 +505,7 @@ body:not(.stake-active) #potAmount {
   font-weight: 800;
   cursor: pointer;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
@@ -531,6 +536,8 @@ body:not(.stake-active) #potAmount {
   justify-content: center;
   align-items: center;
   z-index: 999;
+  padding: 12px;
+  overflow-y: auto;
 }
 
 .stake-popup-content {
@@ -539,6 +546,8 @@ body:not(.stake-active) #potAmount {
   border-radius: 16px;
   width: 90%;
   max-width: 360px;
+  max-height: 92dvh;
+  overflow-y: auto;
   border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
@@ -634,10 +643,10 @@ body:not(.stake-active) #potAmount {
 .leaderboard-content {
   background: var(--bg-card);
   width: 100%;
-  height: 100dvh; /* Dynamic mobile viewport height */
+  height: 100dvh;
   max-height: 100dvh;
   border-radius: 0;
-  padding: calc(25px + env(safe-area-inset-top)) 20px 20px 20px; /* Aligns below mobile browser bars */
+  padding: calc(25px + env(safe-area-inset-top)) 20px 20px 20px;
   box-sizing: border-box;
   border: none;
   transform: translateY(0);
@@ -646,7 +655,7 @@ body:not(.stake-active) #potAmount {
   box-shadow: none;
   display: flex;
   flex-direction: column;
-  overflow: hidden; /* Locks container to screen bounds */
+  overflow: hidden;
 }
 
 /* ============================
@@ -667,10 +676,10 @@ body:not(.stake-active) #potAmount {
   box-shadow: none;
   display: flex;
   flex-direction: column;
-  justify-content: center; /* Centers everything vertically in the middle */
-  align-items: center;     /* Centers everything horizontally */
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  overflow-y: auto;        /* Allows scrolling if screen is compact */
+  overflow-y: auto;
 }
 
 .host-outcome-content .close-btn {
@@ -712,7 +721,7 @@ body:not(.stake-active) #potAmount {
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 1px;
-  flex-shrink: 0; /* Keeps header locked in place */
+  flex-shrink: 0;
 }
 
 .history-list,
@@ -722,7 +731,7 @@ body:not(.stake-active) #potAmount {
   gap: 14px;
   margin-top: 5px;
   flex: 1;
-  overflow-y: auto; /* Internal scroll bounds */
+  overflow-y: auto;
   padding-bottom: 50px;
   box-sizing: border-box;
 }
@@ -880,7 +889,7 @@ body:not(.stake-active) #potAmount {
   font-weight: 800;
   cursor: pointer;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
@@ -900,7 +909,7 @@ body:not(.stake-active) #potAmount {
 }
 
 .standby-notice {
-  margin: 14px 0;
+  margin: 10px 0;
   padding: 10px 14px;
   background: rgba(255, 193, 7, 0.1);
   border: 1px solid rgba(255, 193, 7, 0.3);
@@ -921,7 +930,6 @@ body:not(.stake-active) #potAmount {
   gap: 4px;
 }
 
-/* Restricts width so it isn't full screen */
 .cashout-btn {
   max-width: 175px;
   width: 100%;
@@ -937,16 +945,13 @@ body:not(.stake-active) #potAmount {
   letter-spacing: 0.5px;
   box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
   transition: all 0.3s ease;
-  
-  /* 🔑 Forces everything inside the button to stay on one line */
   white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px; 
+  gap: 6px;
 }
 
-/* Keeps the internal text and timer inline */
 #cashout-btn {
   white-space: nowrap;
 }
@@ -1031,6 +1036,67 @@ body:not(.stake-active) #potAmount {
   transform: scale(0.96);
 }
 
+/* ============================
+   SPLIT-SCREEN / SHORT HEIGHT COMPACT TUNING
+   ============================ */
+@media (max-height: 540px) {
+  html, body {
+    padding: 6px 12px 68px 12px;
+  }
 
+  .top-header {
+    margin-bottom: 6px;
+  }
 
+  .header-line {
+    font-size: 0.8rem;
+  }
 
+  .card {
+    padding: 10px 14px;
+  }
+
+  .question-text {
+    font-size: 0.98rem;
+  }
+
+  .choices {
+    margin: 6px 0;
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 9px 10px;
+    font-size: 0.9rem;
+  }
+
+  .cashout-row {
+    margin-top: 8px;
+  }
+
+  #stakePotDisplay {
+    margin-top: 6px;
+    margin-bottom: 6px;
+  }
+
+  #stakeCountdown,
+  #potAmount {
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+
+  .bottom-buttons {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .details-content {
+    padding: 16px;
+    gap: 8px;
+  }
+}
